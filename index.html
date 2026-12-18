@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>家計簿</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-maskable.png">
+<meta name="theme-color" content="#ffffff">
+<style>
+body{margin:0;font:16px/1.7 "Noto Sans JP",sans-serif;color:#10131a;background:#fff}
+main{max-width:440px;margin:0 auto;padding:48px 20px;display:grid;gap:20px}
+img{width:96px;height:96px}h1{font-size:26px;line-height:1.3;margin:0}p{margin:0}
+input{box-sizing:border-box;width:100%;min-height:48px;font-size:16px;border:0;border-bottom:2px solid #10131a;padding:6px 0;border-radius:0}
+button,a.b{display:block;box-sizing:border-box;width:100%;min-height:54px;padding:13px;border:0;border-radius:4px;background:#1f3fd6;color:#fff;font-family:inherit;font-size:17px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
+a.b.q,.q{background:#fff;color:#10131a;border:1px solid #10131a}.s{color:#4d5568;font-size:14px}.e{background:#fdeceb;color:#8f1c16;padding:10px 12px;border-radius:4px}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-512.png" alt="">
+  <h1>家計簿</h1>
+  <form id="set" hidden>
+    <label>家計簿アプリのURL<input id="u" type="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label>
+    <p class="e" id="er" role="alert" hidden>「https://script.google.com/macros/s/」で始まり「/exec」で終わるURLを貼ってください。</p>
+    <p class="s" style="margin:10px 0 18px">URLはこのスマホの中だけに保存します。</p>
+    <button>保存する</button>
+  </form>
+  <div id="go" style="display:grid;gap:14px" hidden>
+    <button id="ins" hidden>ホーム画面に入れる</button>
+    <p id="how">Chromeの右上の「︙」→「ホーム画面に追加」→「インストール」で、ホーム画面に入ります。</p>
+    <a class="b q" id="op">そのまま開く</a>
+    <button class="q" id="ch" style="border:0;color:#1f3fd6">URLを変える</button>
+  </div>
+</main>
+<script>
+(function(){
+  var K='kakeibo-url',$=function(i){return document.getElementById(i)},ok=function(s){return /^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/(u\/\d+\/)?s\/[\w-]+\/exec$/.test(s)};
+  var get=function(){try{var v=localStorage.getItem(K)||'';return ok(v)?v:''}catch(e){return''}};
+  var app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  function show(){var u=get();$('set').hidden=!!u;$('go').hidden=!u;if(u)$('op').href=u}
+  if(app&&get()){location.replace(get());return}        // ホーム画面から開いたときは、すぐ家計簿へ
+  $('set').onsubmit=function(e){e.preventDefault();var v=$('u').value.trim().replace(/[?#].*$/,'');$('er').hidden=ok(v);if(!ok(v))return;try{localStorage.setItem(K,v)}catch(x){}if(app)location.replace(v);else show()};
+  $('ch').onclick=function(){$('u').value=get();$('set').hidden=false;$('go').hidden=true};
+  var p=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();p=e;$('ins').hidden=false;$('how').hidden=true});
+  $('ins').onclick=function(){if(p){p.prompt();p=null;$('ins').hidden=true;$('how').hidden=false}};
+  show();
+})();
+</script>
+</body>
+</html>
