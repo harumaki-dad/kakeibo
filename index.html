@@ -45,6 +45,8 @@ a.b.q,.q{background:#fff;color:#10131a;border:1px solid #10131a}.s{color:#4d5568
   var get=function(){try{var v=localStorage.getItem(K)||'';return ok(v)?v:''}catch(e){return''}};
   var app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||/[?&]app=1/.test(location.search);
   function show(){var u=get();$('set').hidden=!!u;$('go').hidden=!u;if(u)$('op').href=u}
+  var chg=/[?&#]change/.test(location.href);                                // URLの最後に ?change を付けて開いたら、飛ばずに貼る欄を出す
+  if(chg){$('u').value=get();$('set').hidden=false;$('go').hidden=true;$('set').onsubmit=function(e){e.preventDefault();var v=$('u').value.trim().replace(/[?#].*$/,'');$('er').hidden=ok(v);if(!ok(v))return;try{localStorage.setItem(K,v)}catch(x){}location.replace(v)};return}
   if(app&&get()){$('ld').hidden=false;document.querySelector('main').hidden=true;location.replace(get());return}        // ホーム画面から開いたときは、読み込み中を出してすぐ家計簿へ
   $('set').onsubmit=function(e){e.preventDefault();var v=$('u').value.trim().replace(/[?#].*$/,'');$('er').hidden=ok(v);if(!ok(v))return;try{localStorage.setItem(K,v)}catch(x){}if(app)location.replace(v);else show()};
   $('ch').onclick=function(){$('u').value=get();$('set').hidden=false;$('go').hidden=true};
